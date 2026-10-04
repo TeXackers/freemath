@@ -125,21 +125,32 @@ The upstream repository of this package may be found at
 \bigskip
 \tabskip=0pt \valign{&\vtop{\hsize=.25\hsize\ttfamily\obeylines #}\cr
 \string\aa
+\string\AA
 \string\ae
+\string\AE
 \string\dh
+\string\DH
 \string\dj
+\string\DJ
 \string\ij
+\string\IJ
 \string\ng
+\string\NG
 \string\oe
+\string\OE
 \string\ss
+\string\SS
 \string\th
+\string\TH
 \cr
 \string\rm
 \string\it
 \string\em
+\string\sl
 \string\bf
-\string\sf
 \string\sc
+\string\sf
+\string\tt
 \cr
 \string\ht
 \string\dp
@@ -198,56 +209,47 @@ $operatorname{colim} dashv Delta dashv lim$
 
 \begingroup
 \ttfamily \raggedright
+
+%  grep -P '\\[a-zA-Z][a-zA-Z](?![a-zA-Z@])' `kpsewhich latex.ltx` -o | sort | uniq | sed 's/^\(.*\)$/\\verb|\1| = \\meaning\1 \\par/'
 \verb|\aa| = \meaning\aa \par
+\verb|\AA| = \meaning\AA \par
 \verb|\ae| = \meaning\ae \par
-\verb|\bm| = \meaning\bm \par
-\verb|\bx| = \meaning\bx \par
-\verb|\cf| = \meaning\cf \par
-\verb|\ch| = \meaning\ch \par
-\verb|\cl| = \meaning\cl \par
+\verb|\AE| = \meaning\AE \par
 \verb|\cr| = \meaning\cr \par
 \verb|\cs| = \meaning\cs \par
 \verb|\dh| = \meaning\dh \par
+\verb|\DH| = \meaning\DH \par
 \verb|\dj| = \meaning\dj \par
+\verb|\DJ| = \meaning\DJ \par
 \verb|\do| = \meaning\do \par
 \verb|\dp| = \meaning\dp \par
-\verb|\ds| = \meaning\ds \par
-\verb|\dt| = \meaning\dt \par
 \verb|\em| = \meaning\em \par
 \verb|\fi| = \meaning\fi \par
-\verb|\fl| = \meaning\fl \par
-\verb|\hb| = \meaning\hb \par
+\verb|\fp| = \meaning\fp \par
 \verb|\ht| = \meaning\ht \par
 \verb|\if| = \meaning\if \par
 \verb|\ij| = \meaning\ij \par
-\verb|\in| = \meaning\in \par
-\verb|\is| = \meaning\is \par
+\verb|\IJ| = \meaning\IJ \par
 \verb|\lg| = \meaning\lg \par
 \verb|\ln| = \meaning\ln \par
 \verb|\lq| = \meaning\lq \par
-\verb|\mb| = \meaning\mb \par
 \verb|\ng| = \meaning\ng \par
-\verb|\no| = \meaning\no \par
+\verb|\NG| = \meaning\NG \par
 \verb|\oe| = \meaning\oe \par
+\verb|\OE| = \meaning\OE \par
 \verb|\of| = \meaning\of \par
-\verb|\on| = \meaning\on \par
 \verb|\or| = \meaning\or \par
-\verb|\ph| = \meaning\ph \par
-\verb|\pr| = \meaning\pr \par
-\verb|\ps| = \meaning\ps \par
+\verb|\Pr| = \meaning\Pr \par
 \verb|\rq| = \meaning\rq \par
 \verb|\sb| = \meaning\sb \par
-\verb|\sf| = \meaning\sf \par
-\verb|\sh| = \meaning\sh \par
 \verb|\sp| = \meaning\sp \par
 \verb|\ss| = \meaning\ss \par
-\verb|\sw| = \meaning\sw \par
-\verb|\tc| = \meaning\tc \par
-\verb|\tf| = \meaning\tf \par
+\verb|\SS| = \meaning\SS \par
 \verb|\th| = \meaning\th \par
-\verb|\tw| = \meaning\tw \par
+\verb|\TH| = \meaning\TH \par
+\verb|\tl| = \meaning\tl \par
 \verb|\wd| = \meaning\wd \par
-\verb|\xe| = \meaning\xe \par
+
 \endgroup
 
 \end{document}
