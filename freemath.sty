@@ -71,6 +71,51 @@
 
 
 
+\protected\def\freemathblacklist#1{%
+	\begingroup
+		\escapechar=\m@ne
+	\edef\next{\endgroup
+		\let\csname freemath@blacklist@\string#1\endcsname \relax
+	}\next
+}
+
+\protected\def\freemathwhitelist#1{%
+	\begingroup
+		\escapechar=\m@ne
+	\edef\next{\endgroup
+		\let\csname freemath@blacklist@\string#1\endcsname \noexpand\@undefined
+	}\next
+}
+
+\freemathblacklist\aa
+\freemathblacklist\ae
+\freemathblacklist\dh
+\freemathblacklist\dj
+\freemathblacklist\ij
+\freemathblacklist\ng
+\freemathblacklist\oe
+\freemathblacklist\ss
+\freemathblacklist\th
+
+\freemathblacklist\rm
+\freemathblacklist\it
+\freemathblacklist\em
+\freemathblacklist\bf
+\freemathblacklist\sf
+\freemathblacklist\sc
+
+\freemathblacklist\ht
+\freemathblacklist\dp
+\freemathblacklist\wd
+\freemathblacklist\cr
+
+\freemathblacklist\if
+\freemathblacklist\fi
+\freemathblacklist\or
+\freemathblacklist\do
+
+
+
 \newtoks\freemath@doempty
 \newtoks\freemath@doletters
 \newtoks\freemath@docs
@@ -95,25 +140,31 @@
 	\futurelet\next\freemath@collectA
 }
 \def\freemath@collectC{%
-	\ifnum`{=\z@}\fi \edef\next{%
+	\edef\next{%
 		\endgroup
 		\if\relax\detokenize\expandafter{\the\freemath@word}\relax
 			\the\freemath@doempty
 		\else
 			\ifcsname \the\freemath@word \endcsname
+				% Do not form control sequence for single letters
 				\if\relax\detokenize\expanded{{\expandafter\@gobble \the\freemath@word}}\relax
 					\the\freemath@doletters
 						{\the\freemath@word}%
 				\else
-					\the\freemath@docs
-						\expandafter\noexpand \csname \the\freemath@word \endcsname
+					\ifcsname freemath@blacklist@\the\freemath@word \endcsname
+						\the\freemath@doletters
+							{\the\freemath@word}%
+					\else
+						\the\freemath@docs
+							\expandafter\noexpand \csname \the\freemath@word \endcsname
+					\fi
 				\fi
 			\else
 				\the\freemath@doletters
 					{\the\freemath@word}%
 			\fi
 		\fi
-	}\next
+	}\ifnum`{=\z@}\fi \next
 }
 
 \protected\def\freemath@literal#1{\freemath@literalA#1\@nnil}
@@ -186,9 +237,11 @@
 
 \endinput
 
-freemath.sty, version 1.1
 
-Copyright (C) 2025 plante
+
+freemath.sty, version 1.2
+
+Copyright (C) 2025–26 plante
 This package is released under the LaTeX Project Public License (LPPL) 1.3c.
 
 freemath: LaTeX math without backslashes.

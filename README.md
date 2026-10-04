@@ -18,7 +18,7 @@ This package may be used in LaTeX by `\usepackage{freemath}`.
 
 See the documentation for known limitations.
 
-Copyright (C) 2025 plante
-Version 1.1
+Copyright (C) 2025–26 plante
+Version 1.2
 
 This package is released under the LaTeX Project Public License (LPPL) 1.3c.
