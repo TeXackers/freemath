@@ -12,6 +12,7 @@
 	\catcode`\^=\active \catcode`\_=\active
 	\lccode`~=`\^\lowercase{\let~\freemath@sp}%
 	\lccode`~=`\_\lowercase{\let~\freemath@sb}%
+	\let\left\freemath@left \let\right\freemath@right \let\radical\freemath@radical
 	\freemath@activate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
 }
 \ifdefined\directlua
@@ -47,6 +48,7 @@
 
 \protected\def\@freemathoff{
 	\catcode`\^=7 \catcode`\_=8
+	\let\left\freemath@savedleft \let\right\freemath@savedright \let\radical\freemath@savedradical
 	\freemath@deactivate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
 }
 \ifdefined\directlua
@@ -213,24 +215,24 @@
 \long\def\freemath@sbcs#1{_{#1}}
 
 \ifdefined\freemath@savedleft \else \let\freemath@savedleft=\left \fi
-\protected\def\left{\expandafter\freemath@left \romannumeral-`\^^@}
-\def\freemath@left{\freemath@collect\freemath@savedleft\freemath@leftA\freemath@savedleft{}}
-\long\def\freemath@leftA#1{%
+\protected\def\freemath@left{\expandafter\freemath@leftA \romannumeral-`\^^@}
+\def\freemath@leftA{\freemath@collect\freemath@savedleft\freemath@leftB\freemath@savedleft{}}
+\long\def\freemath@leftB#1{%
 	\expandafter\freemath@savedleft \@car#1\@nil
-	\expandafter\freemath@litearl\expandafter{\@cdr#1\@nil}%
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
 }
 
 \ifdefined\freemath@savedright \else \let\freemath@savedright=\right \fi
-\protected\def\right{\expandafter\freemath@right \romannumeral-`\^^@}
-\def\freemath@right{\freemath@collect\freemath@savedright\freemath@rightA\freemath@savedright{}}
-\long\def\freemath@rightA#1{%
+\protected\def\freemath@right{\expandafter\freemath@rightA \romannumeral-`\^^@}
+\def\freemath@rightA{\freemath@collect\freemath@savedright\freemath@rightB\freemath@savedright{}}
+\long\def\freemath@rightB#1{%
 	\expandafter\freemath@savedright \@car#1\@nil
-	\expandafter\freemath@litearl\expandafter{\@cdr#1\@nil}%
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
 }
 
 \ifdefined\freemath@savedradical \else \let\freemath@savedradical=\radical \fi
 \newcount\freemath@radical@c
-\protected\def\radical{\afterassignment\freemath@radicalA \freemath@radical@c=}
+\protected\def\freemath@radical{\afterassignment\freemath@radicalA \freemath@radical@c=}
 \def\freemath@radicalA{\futurelet\next\freemath@radicalB}
 \def\freemath@radicalB{%
 	\ifx\relax\next
