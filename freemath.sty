@@ -8,12 +8,14 @@
 }
 \AtBeginDocument{\let\freemathon=\@freemathon}
 
+\def\freemathletters{abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ}
+
 \protected\def\@freemathon{%
 	\catcode`\^=\active \catcode`\_=\active
 	\lccode`~=`\^\lowercase{\let~\freemath@sp}%
 	\lccode`~=`\_\lowercase{\let~\freemath@sb}%
 	\let\left\freemath@left \let\right\freemath@right \let\radical\freemath@radical
-	\freemath@activate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
+	\expandafter\freemath@activate \freemathletters \@nnil
 }
 \ifdefined\directlua
 \def\freemath@activate#1{%
@@ -49,7 +51,7 @@
 \protected\def\@freemathoff{
 	\catcode`\^=7 \catcode`\_=8
 	\let\left\freemath@savedleft \let\right\freemath@savedright \let\radical\freemath@savedradical
-	\freemath@deactivate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
+	\expandafter\freemath@deactivate \freemathletters \@nnil
 }
 \ifdefined\directlua
 \def\freemath@deactivate#1{%
@@ -89,58 +91,9 @@
 	}\next
 }
 
-\freemathblacklist\a
-\freemathblacklist\b
-\freemathblacklist\c
-\freemathblacklist\d
-\freemathblacklist\e
-\freemathblacklist\f
-\freemathblacklist\g
-\freemathblacklist\h
-\freemathblacklist\i
-\freemathblacklist\j
-\freemathblacklist\k
-\freemathblacklist\l
-\freemathblacklist\m
-\freemathblacklist\n
-\freemathblacklist\o
-\freemathblacklist\p
-\freemathblacklist\q
-\freemathblacklist\r
-\freemathblacklist\s
-\freemathblacklist\t
-\freemathblacklist\u
-\freemathblacklist\v
-\freemathblacklist\w
-\freemathblacklist\x
-\freemathblacklist\y
-\freemathblacklist\z
-\freemathblacklist\A
-\freemathblacklist\B
-\freemathblacklist\C
-\freemathblacklist\D
-\freemathblacklist\E
-\freemathblacklist\F
-\freemathblacklist\G
-\freemathblacklist\H
-\freemathblacklist\I
-\freemathblacklist\J
-\freemathblacklist\K
-\freemathblacklist\L
-\freemathblacklist\M
-\freemathblacklist\N
-\freemathblacklist\O
-\freemathblacklist\P
-\freemathblacklist\Q
-\freemathblacklist\R
-\freemathblacklist\S
-\freemathblacklist\T
-\freemathblacklist\U
-\freemathblacklist\V
-\freemathblacklist\W
-\freemathblacklist\X
-\freemathblacklist\Y
-\freemathblacklist\Z
+\expandafter\@tfor\expandafter\freemath@temp\expandafter:\expandafter=\freemathletters \do {%
+	\expandafter\freemathblacklist \csname\freemath@temp\endcsname
+}
 
 \freemathblacklist\aa
 \freemathblacklist\AA

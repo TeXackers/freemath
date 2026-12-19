@@ -46,7 +46,7 @@
 
 \maketitle
 
-\noindent
+
 
 \subsection*{Usage}
 
@@ -58,10 +58,6 @@ Regular commands initiated by a backslash may of course still be used when freem
 
 To prevent undesirable command formation simply insert spaces in-between letters to break the word apart (eg.\ to write the product of three variables $e$, $x$, and $p$ you can write \verb|e x p|, \verb|ex p|, or \verb|e xp|).
 
-Some non-math mode commands with short names, as well as one-letter commands, are blacklisted from being formed.
-See the appendix for the list of commands blacklisted by default;
-the commands \verb|\freemathblacklist|$\, langle textit{cs}rangle$ and \verb|\freemathwhitelist|$\, langle textit{cs}rangle$ can be used to add to or remove from the list.
-
 \medskip
 
 \textit{Example with freemath:} \vadjust{\vskip-\medskipamount}
@@ -72,7 +68,19 @@ the commands \verb|\freemathblacklist|$\, langle textit{cs}rangle$ and \verb|\fr
 \vskip-\medskipamount
 \[ lim_{n to infty} int_Omega n log left( 1 + frac{f}{n} right) d mu. \]
 
-\newpage
+
+
+\subsection*{Advanced Usage}
+
+Some non-math mode commands with short names, as well as one-letter commands, are blacklisted from being formed.
+See the appendix for the list of commands blacklisted by default;
+the commands \verb|\freemathblacklist|$\, langle textit{cs}rangle$ and \verb|\freemathwhitelist|$\, langle textit{cs}rangle$ can be used to add to or remove from the list.
+
+The alphabet that \texttt{freemath} uses for command formation can be accessed through the macro \verb|\freemathletters|. It has the default value given by
+\[ \hbox{\verb|\def\freemathletters{abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ}|}. \]
+Note that changes to this list should be made before issuing the \verb|\freemathon| command.
+
+
 
 \subsection*{Known Limitations}
 
@@ -89,6 +97,8 @@ Exceptions to the rule above are superscripts, subscripts, and \verb|\left| \ver
 % Backslash commands must be used for \verb|\left| and \verb|\right| delimiters that are not single characters (eg.\ \verb|left \lVert|).
 
 \end{itemize}
+
+
 
 Changes to \LaTeX\ internals are summarised below:
 
@@ -108,6 +118,8 @@ The workaround in general is to patch these commands to insert \verb|\freemathof
 
 \end{itemize}
 
+
+
 \subsection*{License}
 
 This package is copyright \copyright\ 2025–26 plante, and
@@ -119,6 +131,8 @@ The upstream repository of this package may be found at
 	\[ \link{https://github.com/texackers/freemath/tree/main}. \]
 
 \newpage
+
+
 
 \subsection*{Appendix:\enspace Default Blacklisted Commands}
 
