@@ -78,7 +78,8 @@ the commands \verb|\freemathblacklist|$\, langle textit{cs}rangle$ and \verb|\fr
 
 The alphabet that \texttt{freemath} uses for command formation can be accessed through the macro \verb|\freemathletters|. It has the default value given by
 \[ \hbox{\verb|\def\freemathletters{abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ}|}. \]
-Note that changes to this list should be made before issuing the \verb|\freemathon| command.
+Changes to this list should be made \emph{before} issuing the \verb|\freemathon| command. \\
+{\em After adding letters to the alphebet, you should also block the corresponding single-letter commands from being formed by using \verb|\freemathblacklist|.}
 
 
 
