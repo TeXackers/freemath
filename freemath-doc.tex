@@ -39,7 +39,7 @@
 	\box0
 }
 
-\title{The \texttt{freemath} Package, version 1.2}
+\title{The \texttt{freemath} Package, version 1.3}
 \author{plante}
 
 \begin{document}
@@ -58,9 +58,9 @@ Regular commands initiated by a backslash may of course still be used when freem
 
 To prevent undesirable command formation simply insert spaces in-between letters to break the word apart (eg.\ to write the product of three variables $e$, $x$, and $p$ you can write \verb|e x p|, \verb|ex p|, or \verb|e xp|).
 
-Some non-math mode commands with short names are blacklisted from being formed by freemath.
-See the appendix for the list of commands blacklisted by default.
-The commands \verb|\freemathblacklist|$\, langle textit{cs}rangle$ and \verb|\freemathwhitelist|$\, langle textit{cs}rangle$ can be used to add to or remove from the list.
+Some non-math mode commands with short names, as well as one-letter commands, are blacklisted from being formed.
+See the appendix for the list of commands blacklisted by default;
+the commands \verb|\freemathblacklist|$\, langle textit{cs}rangle$ and \verb|\freemathwhitelist|$\, langle textit{cs}rangle$ can be used to add to or remove from the list.
 
 \medskip
 
@@ -123,7 +123,16 @@ The upstream repository of this package may be found at
 \subsection*{Appendix:\enspace Default Blacklisted Commands}
 
 \bigskip
-\tabskip=0pt \valign{&\vtop{\hsize=.25\hsize\ttfamily\obeylines #}\cr
+\tabskip=0pt \valign{&\vtop{\hsize=.2\hsize\ttfamily\obeylines #}\cr
+\string\a
+\string\b
+\leavevmode \setbox0=\hbox{00}\hbox to\wd0{\hss$vdots$\hss}
+\string\z
+\string\A
+\string\B
+\leavevmode \hbox to\wd0{\hss$vdots$\hss}
+\string\Z
+\cr
 \string\aa
 \string\AA
 \string\ae
@@ -195,6 +204,8 @@ $mathbf{CHaus} mathrel{vcenter{\openup-18pt\ialign{$\hss#\hss$\cr%
 }\kern3pt}} mathbf{Top}$
 $operatorname{colim} dashv Delta dashv lim$
 
+\freemathwhitelist\d \def\d{\mathrm{\freemathoff d}}
+$int_0^1 f\, d mu$
 
 \endgroup
 

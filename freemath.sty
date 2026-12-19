@@ -89,6 +89,59 @@
 	}\next
 }
 
+\freemathblacklist\a
+\freemathblacklist\b
+\freemathblacklist\c
+\freemathblacklist\d
+\freemathblacklist\e
+\freemathblacklist\f
+\freemathblacklist\g
+\freemathblacklist\h
+\freemathblacklist\i
+\freemathblacklist\j
+\freemathblacklist\k
+\freemathblacklist\l
+\freemathblacklist\m
+\freemathblacklist\n
+\freemathblacklist\o
+\freemathblacklist\p
+\freemathblacklist\q
+\freemathblacklist\r
+\freemathblacklist\s
+\freemathblacklist\t
+\freemathblacklist\u
+\freemathblacklist\v
+\freemathblacklist\w
+\freemathblacklist\x
+\freemathblacklist\y
+\freemathblacklist\z
+\freemathblacklist\A
+\freemathblacklist\B
+\freemathblacklist\C
+\freemathblacklist\D
+\freemathblacklist\E
+\freemathblacklist\F
+\freemathblacklist\G
+\freemathblacklist\H
+\freemathblacklist\I
+\freemathblacklist\J
+\freemathblacklist\K
+\freemathblacklist\L
+\freemathblacklist\M
+\freemathblacklist\N
+\freemathblacklist\O
+\freemathblacklist\P
+\freemathblacklist\Q
+\freemathblacklist\R
+\freemathblacklist\S
+\freemathblacklist\T
+\freemathblacklist\U
+\freemathblacklist\V
+\freemathblacklist\W
+\freemathblacklist\X
+\freemathblacklist\Y
+\freemathblacklist\Z
+
 \freemathblacklist\aa
 \freemathblacklist\AA
 \freemathblacklist\ae
@@ -159,18 +212,12 @@
 			\the\freemath@doempty
 		\else
 			\ifcsname \the\freemath@word \endcsname
-				% Do not form control sequence for single letters
-				\if\relax\detokenize\expanded{{\expandafter\@gobble \the\freemath@word}}\relax
+				\ifcsname freemath@blacklist@\the\freemath@word \endcsname
 					\the\freemath@doletters
 						{\the\freemath@word}%
 				\else
-					\ifcsname freemath@blacklist@\the\freemath@word \endcsname
-						\the\freemath@doletters
-							{\the\freemath@word}%
-					\else
-						\the\freemath@docs
-							\expandafter\noexpand \csname \the\freemath@word \endcsname
-					\fi
+					\the\freemath@docs
+						\expandafter\noexpand \csname \the\freemath@word \endcsname
 				\fi
 			\else
 				\the\freemath@doletters
@@ -252,7 +299,7 @@
 
 
 
-freemath.sty, version 1.2
+freemath.sty, version 1.3
 
 Copyright (C) 2025–26 plante
 This package is released under the LaTeX Project Public License (LPPL) 1.3c.
@@ -262,6 +309,8 @@ freemath: LaTeX math without backslashes.
 Any string of at least two consecutive letters appearing in math mode will automatically be replaced with the control sequence having the same name, if it is defined.
 
 This package provides the `\freemathon` and `\freemathoff` commands which respectively activate and deactivate this behaviour. It is disabled by default upon loading.
+
+See the PDF manual for more information.
 
 Example:
 With freemath: `lim_{n to infty} int_Omega n log left( 1 + frac{f}{n} right) d mu`.

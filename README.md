@@ -6,6 +6,8 @@ Any string of at least two consecutive letters appearing in math mode will autom
 
 This package provides the `\freemathon` and `\freemathoff` commands which activates and deactivates this behaviour respectively. It is disabled by default upon loading.
 
+See the PDF manual for more information.
+
 **Example**:
 
 With freemath: `lim_{n to infty} int_Omega n log left( 1 + frac{f}{n} right) d mu`.
